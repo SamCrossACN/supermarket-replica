@@ -1,0 +1,28 @@
+# dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets / local config (never commit)
+.env
+.env.*
+!.env.example
+
+# local tooling and machine-specific settings
+.claude
+.qodo
+
+# OS / editor
+.DS_Store
+.idea
+.vscode
+npm-debug.log*
+
+# legacy static prototype (superseded by the Next.js app)
+/index.html
+/app.js
+/styles.css
