@@ -35,7 +35,7 @@ function LocationForm({ initial, onDone }: { initial?: "delivery" | "collect"; o
       setLoc({ mode, postcode: pc.trim(), place: `Postcode ${pc.trim()}` });
     } else {
       if (!store) return setErr("Please choose a store.");
-      setLoc({ mode, store, place: "Coles " + store.split(" ")[0] });
+      setLoc({ mode, store, place: "Demo " + store.split(" ")[0] });
     }
     say("Location updated"); onDone();
   };
@@ -55,7 +55,7 @@ function LocationForm({ initial, onDone }: { initial?: "delivery" | "collect"; o
       ) : (
         <>
           {STORES.map((s) => (
-            <div key={s} className={`store ${store === s ? "on" : ""}`} onClick={() => setStore(s)}>🏬 <div><b>Coles {s.split(" ")[0]}</b><br /><small>{s}</small></div></div>
+            <div key={s} className={`store ${store === s ? "on" : ""}`} onClick={() => setStore(s)}>🏬 <div><b>Demo {s.split(" ")[0]}</b><br /><small>{s}</small></div></div>
           ))}
           <p className="muted">Click&amp;Collect is free.</p>
         </>

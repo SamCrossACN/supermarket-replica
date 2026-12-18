@@ -1,7 +1,7 @@
-# Supermarket Demo Replica
+# Supermarket Demo
 
 A front-end demo of an online supermarket, built with **Next.js 16 (App Router)**, **React 19** and **TypeScript**.
-It is a presentation prop: **not affiliated with or endorsed by Coles**, and all products, prices and
+It is a presentation prop: **not affiliated with or endorsed by any existing Supermarket**, and all products, prices and
 orders are fictional. Do not enter real personal or payment details.
 
 ## Features

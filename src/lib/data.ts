@@ -80,3 +80,19 @@ export function searchProducts(q: string) {
   const s = q.trim().toLowerCase();
   return s ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(s)) : [];
 }
+
+/* ---- Demo defaults: a ready-to-checkout trolley and prefilled checkout details (fictional) ---- */
+// product id -> quantity. Subtotal is $111.40: above the $50 delivery minimum and the $100 free-delivery threshold.
+export const DEFAULT_CART: Record<number, number> = { 7: 2, 10: 2, 11: 1, 14: 1, 1: 2, 2: 2, 12: 1, 9: 1, 20: 1 };
+// Bump this to make every browser reset to the defaults above on its next load.
+export const SEED_VERSION = 2;
+export const DEFAULT_LOC = { mode: "delivery" as const, postcode: "3000", place: "Postcode 3000" };
+export const DEMO_DETAILS = {
+  name: "Alex Demo",
+  email: "alex.demo@example.com",
+  phone: "0412 345 678",
+  addr: "1 Example Street, Melbourne VIC 3000",
+  card: "4242 4242 4242 4242", // standard test card number, not a real card
+  exp: "12/30",
+  cvv: "123",
+};

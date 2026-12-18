@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { prod, type Product } from "./data";
+import { DEFAULT_CART, DEFAULT_LOC, SEED_VERSION, prod, type Product } from "./data";
 import { trackOrderCompleted_RudderStack, trackProductAdded_RudderStack } from "./analytics/analytics-rudderstack";
 import { trackOrderCompleted_Snowplow } from "./analytics/analytics-snowplow";
 
@@ -63,8 +63,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Load persisted state after mount so server and client markup match on first render.
   useEffect(() => {
-    setCart(read("cart", {})); setFavs(read("favs", [])); setUser(read("user", null));
-    setLocState(read("loc", null)); setOrders(read("orders", [])); setReady(true);
+    // Demo defaults: start with a ready-to-checkout trolley and a delivery location when nothing is saved.
+    // A version flag replaces any stale saved trolley or location once, so old browser state can't block checkout.
+    const fresh = read<number>("seedV", 0) !== SEED_VERSION;
+    const saved = read<Record<number, number>>("cart", {});
+    setCart(!fresh && Object.keys(saved).length ? saved : DEFAULT_CART);
+    setFavs(read("favs", [])); setUser(read("user", null));
+    setLocState((!fresh && read<Loc | null>("loc", null)) || DEFAULT_LOC);
+    write("seedV", SEED_VERSION);
+    setOrders(read("orders", [])); setReady(true);
   }, []);
   useEffect(() => { if (ready) { write("cart", cart); write("favs", favs); write("user", user); write("loc", loc); write("orders", orders); } }, [ready, cart, favs, user, loc, orders]);
 

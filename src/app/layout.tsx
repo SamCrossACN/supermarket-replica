@@ -10,7 +10,7 @@ import Analytics from "@/components/Analytics";
 
 export const metadata: Metadata = {
   title: "Supermarket Demo – Groceries, Specials & Online Shopping",
-  description: "Demo replica for presentation purposes only. Not affiliated with Coles.",
+  description: "Supermarket demo for presentation purposes only. Not affiliated with Demo.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <StoreProvider>
-          <div className="demo-bar">Demo replica for presentation purposes only. Not affiliated with or endorsed by Coles. Do not enter real personal or payment details.</div>
+          <div className="demo-bar">Supermarket demo for presentation purposes only. Not affiliated with or endorsed by Demo. Do not enter real personal or payment details.</div>
           <Header />
           <main>{children}</main>
           <Footer />

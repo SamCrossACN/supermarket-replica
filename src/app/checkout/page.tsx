@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { fmt, timeSlots } from "@/lib/data";
+import { DEMO_DETAILS as D, fmt, timeSlots } from "@/lib/data";
 import { useStore } from "@/lib/store";
 
 export default function Checkout() {
@@ -50,27 +50,27 @@ export default function Checkout() {
               <p className="warn">Choose delivery or Click&amp;Collect first.{" "}
                 <a href="#" style={{ color: "var(--red)" }} onClick={(e) => { e.preventDefault(); setModal({ kind: "location" }); }}>Set location</a></p>
             )}
-            {loc && !collect && <div className="field"><label>Street address</label><input type="text" name="addr" placeholder="1 Example St, Suburb" /></div>}
+            {loc && !collect && <div className="field"><label>Street address</label><input type="text" name="addr" defaultValue={D.addr} placeholder="1 Example St, Suburb" /></div>}
             <div className="field"><label>Time slot</label>
-              <select name="slot" defaultValue=""><option value="">Select a time slot</option>{slots.map((s) => <option key={s}>{s}</option>)}</select></div>
+              <select name="slot" defaultValue={slots[2]}><option value="">Select a time slot</option>{slots.map((s) => <option key={s}>{s}</option>)}</select></div>
             <div className="field"><label>If an item is unavailable</label>
               <select name="sub"><option>Choose a similar product</option><option>Don&apos;t substitute</option></select></div>
           </div>
           <div className="panel">
             <h3>2. Your details</h3>
             <div className="two">
-              <div className="field"><label>Full name</label><input type="text" name="name" defaultValue={user?.name ?? ""} key={user?.name} /></div>
-              <div className="field"><label>Email</label><input type="email" name="email" defaultValue={user?.email ?? ""} key={user?.email} /></div>
-              <div className="field"><label>Mobile</label><input type="tel" name="phone" placeholder="04xx xxx xxx" /></div>
+              <div className="field"><label>Full name</label><input type="text" name="name" defaultValue={user?.name ?? D.name} key={user?.name} /></div>
+              <div className="field"><label>Email</label><input type="email" name="email" defaultValue={user?.email ?? D.email} key={user?.email} /></div>
+              <div className="field"><label>Mobile</label><input type="tel" name="phone" defaultValue={D.phone} placeholder="04xx xxx xxx" /></div>
             </div>
           </div>
           <div className="panel">
             <h3>3. Payment</h3>
             <div className="note">Demo only. Use a made-up number such as 4242 4242 4242 4242. Never enter a real card.</div>
-            <div className="field"><label>Card number</label><input type="text" name="card" inputMode="numeric" placeholder="4242 4242 4242 4242" autoComplete="off" /></div>
+            <div className="field"><label>Card number</label><input type="text" name="card" defaultValue={D.card} inputMode="numeric" placeholder="4242 4242 4242 4242" autoComplete="off" /></div>
             <div className="two">
-              <div className="field"><label>Expiry (MM/YY)</label><input type="text" name="exp" placeholder="12/30" autoComplete="off" /></div>
-              <div className="field"><label>CVV</label><input type="text" name="cvv" maxLength={4} placeholder="123" autoComplete="off" /></div>
+              <div className="field"><label>Expiry (MM/YY)</label><input type="text" name="exp" defaultValue={D.exp} placeholder="12/30" autoComplete="off" /></div>
+              <div className="field"><label>CVV</label><input type="text" name="cvv" defaultValue={D.cvv} maxLength={4} placeholder="123" autoComplete="off" /></div>
             </div>
           </div>
           {err && <div className="err" id="coErr">{err}</div>}

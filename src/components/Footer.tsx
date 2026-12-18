@@ -9,7 +9,7 @@ export default function Footer() {
         <div><h4>About</h4><Link href="/">Careers</Link><Link href="/">Sustainability</Link><Link href="/">Media</Link></div>
         <div><h4>Account</h4><Link href="/orders">My orders</Link></div>
       </div>
-      <div className="wrap legal">Demo replica. Prices and products are fictional.</div>
+      <div className="wrap legal">Supermarket demo. Prices and products are fictional.</div>
     </footer>
   );
 }

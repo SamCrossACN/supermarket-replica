@@ -54,13 +54,13 @@ export default function Header() {
     <header className="site-header">
       <div className="top-strip">
         <div className="wrap top-strip-inner">
-          <Link href="/">Coles Supermarkets</Link><Link href="/">Coles Liquor</Link><Link href="/">Coles Express</Link><Link href="/">Coles Financial Services</Link>
+          <Link href="/">Demo Supermarkets</Link><Link href="/">Demo Liquor</Link><Link href="/">Demo Express</Link><Link href="/">Demo Financial Services</Link>
           <span className="spacer" />
           <a href="#" onClick={(e) => { e.preventDefault(); setModal({ kind: "location" }); }}>Find a store</a><Link href="/">Help</Link>
         </div>
       </div>
       <div className="wrap main-bar">
-        <Link className="logo" href="/" aria-label="Home"><span>coles</span></Link>
+        <Link className="logo" href="/" aria-label="Home"><span>Demo</span></Link>
         <form className="search" role="search" autoComplete="off" onSubmit={submit} ref={box}>
           <input id="searchInput" type="search" placeholder="Search for products" aria-label="Search for products" value={q}
             onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
