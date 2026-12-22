@@ -5,15 +5,16 @@ import { FormTrackingPlugin, enableFormTracking } from "@snowplow/browser-plugin
 import { SnowplowEcommercePlugin, trackTransaction } from '@snowplow/browser-plugin-snowplow-ecommerce';
 
 // Initialize the tracker
-newTracker("sp", "https://trial-atmzj-eeasu.collector.snplow.net", {
+newTracker("sp", "https://trial-ezqnx-nlawn.collector.snplow.net", {
     "appId": "supers-web-prod",
     "plugins": [
-      LinkClickTrackingPlugin(),
-      ButtonClickTrackingPlugin(),
-      FormTrackingPlugin(),
-      SnowplowEcommercePlugin()
+        LinkClickTrackingPlugin(),
+        ButtonClickTrackingPlugin(),
+        FormTrackingPlugin(),
+        SnowplowEcommercePlugin()
     ],
     "platform": "web",
+    "postPath": "/trial.ezqnx/bf9",
     "contexts": {
         "webPage": true,
         "session": true
